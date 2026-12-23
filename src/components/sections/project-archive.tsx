@@ -4,6 +4,7 @@ import Image from "next/image";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { ArrowUpRight, Search, X } from "lucide-react";
 
+import { SnowCap } from "@/components/effects/snow-cap";
 import { useModalScrollLock } from "@/hooks/use-modal-scroll-lock";
 import {
   projectFilters as filters,
@@ -101,35 +102,37 @@ export function ProjectArchive({ projects }: { projects: readonly Project[] }) {
                 onClick={() => setSelectedProject(project)}
                 aria-label={`${project.name}: Projektdetails öffnen`}
               >
-                {project.imageSrc ? (
-                  <div className="project-card-image">
-                    <Image
-                      src={project.imageSrc}
-                      alt={project.imageAlt ?? ""}
-                      fill
-                      loading={index === 0 ? "eager" : "lazy"}
-                      sizes="(max-width: 800px) calc(100vw - 2rem), (max-width: 1200px) 50vw, 33vw"
-                      className={
-                        project.imagePresentation === "phone"
-                          ? "is-phone"
-                          : project.imagePresentation === "screenshot"
-                            ? "is-screenshot"
-                            : project.imagePresentation === "portrait"
-                              ? "is-portrait"
-                              : undefined
-                      }
-                    />
-                    <span className="project-card-hover-label">
-                      Abstract ansehen <ArrowUpRight aria-hidden="true" size={16} />
-                    </span>
-                  </div>
-                ) : (
-                  <div className="project-card-graphic" aria-hidden="true">
-                    <span>{String(index + 1).padStart(2, "0")}</span>
-                    <strong>{project.name.slice(0, 2)}</strong>
-                    <i>Details ansehen</i>
-                  </div>
-                )}
+                <SnowCap depth={9} cover={0.6} variation={index + 1}>
+                  {project.imageSrc ? (
+                    <div className="project-card-image">
+                      <Image
+                        src={project.imageSrc}
+                        alt={project.imageAlt ?? ""}
+                        fill
+                        loading={index === 0 ? "eager" : "lazy"}
+                        sizes="(max-width: 800px) calc(100vw - 2rem), (max-width: 1200px) 50vw, 33vw"
+                        className={
+                          project.imagePresentation === "phone"
+                            ? "is-phone"
+                            : project.imagePresentation === "screenshot"
+                              ? "is-screenshot"
+                              : project.imagePresentation === "portrait"
+                                ? "is-portrait"
+                                : undefined
+                        }
+                      />
+                      <span className="project-card-hover-label">
+                        Abstract ansehen <ArrowUpRight aria-hidden="true" size={16} />
+                      </span>
+                    </div>
+                  ) : (
+                    <div className="project-card-graphic" aria-hidden="true">
+                      <span>{String(index + 1).padStart(2, "0")}</span>
+                      <strong>{project.name.slice(0, 2)}</strong>
+                      <i>Details ansehen</i>
+                    </div>
+                  )}
+                </SnowCap>
 
                 <div className="project-card-body">
                   <div className="project-card-heading">
