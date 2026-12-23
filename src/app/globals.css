@@ -1086,6 +1086,7 @@ h2 em,
 
 /* Projects browser */
 .project-archive-section {
+  overflow-x: clip;
   padding-block: clamp(8rem, 12vw, 11rem) clamp(5rem, 10vw, 10rem);
 }
 
@@ -1230,6 +1231,17 @@ h2 em,
 .project-card-open:focus-visible .project-card-graphic {
   outline: 2px solid var(--accent);
   outline-offset: 4px;
+}
+
+.snow-cap {
+  position: relative;
+  display: block;
+}
+
+.snow-cap > canvas {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
 }
 
 .project-card-image,
