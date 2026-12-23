@@ -165,7 +165,16 @@ video {
   height: 100%;
 }
 
-body > :not(.global-gradient-waves) {
+.global-snowfall {
+  position: fixed;
+  z-index: 0;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+body > :not(.global-gradient-waves, .global-snowfall) {
   position: relative;
   z-index: 1;
 }

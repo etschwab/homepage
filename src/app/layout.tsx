@@ -3,6 +3,7 @@ import type { Metadata } from "next";
 import { Newsreader, Source_Sans_3 } from "next/font/google";
 
 import { SmoothScroll } from "@/components/effects/smooth-scroll";
+import { Snowfall } from "@/components/effects/snowfall";
 import { GradientWavesBackground } from "@/components/site/gradient-waves-background";
 import "lenis/dist/lenis.css";
 import "./globals.css";
@@ -72,6 +73,7 @@ export default function RootLayout({
       <body>
         <SmoothScroll />
         <GradientWavesBackground />
+        <Snowfall />
         {children}
         <Analytics />
       </body>
